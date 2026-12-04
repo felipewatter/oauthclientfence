@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "clients": [
+    {
+      "id": "portal",
+      "kind": "spa",
+      "auth_method": "none",
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "redirects": [
+        "https://portal.example.com/callback"
+      ],
+      "origins": [
+        "https://portal.example.com"
+      ],
+      "scopes": [
+        "openid",
+        "profile"
+      ],
+      "issuers": [
+        "https://identity.example.com/realms/demo"
+      ],
+      "pkce": "S256",
+      "redirect_match": "exact",
+      "refresh_protection": "rotation",
+      "mixup_defense": "none"
+    },
+    {
+      "id": "batch",
+      "kind": "service",
+      "auth_method": "private_key_jwt",
+      "grants": [
+        "client_credentials"
+      ],
+      "redirects": [],
+      "origins": [],
+      "scopes": [
+        "jobs.read"
+      ],
+      "issuers": [
+        "https://identity.example.com/realms/demo"
+      ],
+      "pkce": "none",
+      "redirect_match": "exact",
+      "refresh_protection": "none",
+      "mixup_defense": "none"
+    },
+    {
+      "id": "desktop",
+      "kind": "native",
+      "auth_method": "none",
+      "grants": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "redirects": [
+        "http://127.0.0.1:49152/callback"
+      ],
+      "origins": [],
+      "scopes": [
+        "openid",
+        "profile"
+      ],
+      "issuers": [
+        "https://identity.example.com/realms/demo"
+      ],
+      "pkce": "S256",
+      "redirect_match": "exact",
+      "refresh_protection": "rotation",
+      "mixup_defense": "none"
+    }
+  ]
+}

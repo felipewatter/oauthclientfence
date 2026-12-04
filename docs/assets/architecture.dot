@@ -1,0 +1,11 @@
+digraph G {
+  graph [bgcolor="#101c2d",pad="0.32",rankdir=LR,fontname="DejaVu Sans",label="OAuthClientFence | OFFLINE POLICY ENGINE",labelloc=t,fontcolor="#e2e8f0",fontsize=19];
+  node [shape=box,style="rounded,filled",color="#52708d",fillcolor="#1e3449",fontcolor="#f1f5f9",fontname="DejaVu Sans",fontsize=11,margin="0.16,0.11"];
+  edge [color="#83aac5",arrowsize=.75];
+  a [label="Candidate JSON\nClient declarations"]; b [label="Policy JSON\nApproved hosts / scopes"]; c [label="Baseline JSON\nOptional, trusted"];
+  v [label="Strict input boundary\nSchema + limits + SHA-256",fillcolor="#28506a"];
+  d [label="20 audit rules\nStatic security profile"]; e [label="5 drift rule types\nReview sensitive changes"];
+  f [label="Deterministic report\nText / JSON / SARIF",fillcolor="#28506a"];
+  g [label="PASS / BLOCK\nExit 0 / 1",fillcolor="#285b55"]; h [label="Invalid input\nExit 2",fillcolor="#683b44"];
+  {rank=same;a;b;c} {rank=same;d;e;h} a->v;b->v;c->v;v->d;v->e;v->h [style=dashed];d->f;e->f;f->g;
+}

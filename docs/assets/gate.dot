@@ -1,0 +1,7 @@
+digraph G {
+ graph [bgcolor="#101c2d",pad="0.32",rankdir=TB,fontname="DejaVu Sans",label="CHANGE GOVERNANCE | FAIL-CLOSED",labelloc=t,fontcolor="#e2e8f0",fontsize=19];
+ node [shape=box,style="rounded,filled",color="#52708d",fillcolor="#1e3449",fontcolor="#f1f5f9",fontname="DejaVu Sans",fontsize=11,margin="0.18,0.11"];
+ edge [color="#83aac5",fontcolor="#e2e8f0",fontname="DejaVu Sans",fontsize=10];
+ a [label="Propose client change"]; b [label="Load protected policy + baseline"]; c [shape=diamond,label="Valid input?"]; d [label="Audit + compare"]; e [shape=diamond,label="Finding >= threshold?"]; f [label="PASS: review remaining findings",fillcolor="#285b55"]; g [label="BLOCK: review and correct",fillcolor="#683b44"]; h [label="ERROR: reject input",fillcolor="#683b44"]; i [label="Human approval + protected baseline update"];
+ a->b->c; c->h [label="No"]; c->d [label="Yes"]; d->e; e->g [label="Yes"]; e->f [label="No"]; g->i [label="If intentional"]; i->b [style=dashed];
+}

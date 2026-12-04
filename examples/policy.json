@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "redirect_hosts": [
+    "portal.example.com"
+  ],
+  "issuer_hosts": [
+    "identity.example.com"
+  ],
+  "allowed_scopes": [
+    "openid",
+    "profile",
+    "jobs.read"
+  ],
+  "allow_native_loopback": true
+}
